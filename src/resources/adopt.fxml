@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="controller.AdoptController"
+           prefWidth="600"
+           prefHeight="420"
+           style="
+               -fx-background-image: url('/assets/start_bg.png');
+               -fx-background-size: cover;
+               -fx-background-position: center;
+           ">
+
+    <!-- 中央木牌面板 -->
+    <VBox spacing="18"
+          alignment="CENTER"
+          style="
+              -fx-background-color: rgba(255,245,230,0.35);
+              -fx-padding: 28;
+              -fx-background-radius: 18;
+              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 15, 0.3, 0, 5);
+          ">
+
+        <!-- 标题 -->
+        <Label text="选择你的鹦鹉"
+               style="
+                   -fx-font-size: 32;
+                   -fx-font-weight: bold;
+                   -fx-text-fill: #5a3e2b;
+               "/>
+
+        <HBox spacing="18" alignment="CENTER">
+
+            <!-- 黄化玄凤 -->
+            <VBox spacing="6" alignment="CENTER">
+                <ImageView fitWidth="80" fitHeight="80" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/cockatiel_yellow.png"/>
+                    </image>
+                </ImageView>
+                <Button text="黄化玄凤"
+                        onAction="#ChooseYellowCockatiel"/>
+            </VBox>
+
+            <!-- 原始灰玄凤 -->
+            <VBox spacing="6" alignment="CENTER">
+                <ImageView fitWidth="80" fitHeight="80" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/cockatiel_grey.png"/>
+                    </image>
+                </ImageView>
+                <Button text="原始灰玄凤"
+                        onAction="#ChooseGreyCockatiel"/>
+            </VBox>
+
+            <!-- 金头绿闪牡丹 -->
+            <VBox spacing="6" alignment="CENTER">
+                <ImageView fitWidth="80" fitHeight="80" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/lovebird_green.png"/>
+                    </image>
+                </ImageView>
+                <Button text="金头绿闪牡丹"
+                        onAction="#ChooseGreenLovebird"/>
+            </VBox>
+
+            <!-- 紫闪派牡丹 -->
+            <VBox spacing="6" alignment="CENTER">
+                <ImageView fitWidth="80" fitHeight="80" preserveRatio="true">
+                    <image>
+                        <Image url="@/assets/lovebird_purple.png"/>
+                    </image>
+                </ImageView>
+                <Button text="紫闪派牡丹"
+                        onAction="#ChoosePurpleLovebird"/>
+            </VBox>
+
+        </HBox>
+
+        <!-- 已选提示 -->
+        <Label fx:id="selectedLabel"
+               text="已选：无"
+               style="-fx-font-size: 14;"/>
+
+        <!-- 起名 -->
+        <TextField fx:id="nameField"
+                   promptText="给小鸟起个名字吧!"
+                   maxWidth="220"/>
+
+        <!-- 操作按钮 -->
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="确认领养"
+                    prefWidth="140"
+                    onAction="#onAdopt"/>
+            <Button text="返回首页"
+                    prefWidth="140"
+                    onAction="#onBack"/>
+        </HBox>
+
+    </VBox>
+</StackPane>

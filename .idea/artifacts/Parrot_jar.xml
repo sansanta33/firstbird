@@ -1,0 +1,11 @@
+<component name="ArtifactManager">
+  <artifact name="Parrot:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Parrot_jar</output-path>
+    <root id="root">
+      <element id="archive" name="Parrot.jar">
+        <element id="module-output" name="Parrot" />
+      </element>
+      <element id="library" level="project" name="lib" />
+    </root>
+  </artifact>
+</component>
